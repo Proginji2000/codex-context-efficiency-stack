@@ -134,6 +134,13 @@ Preserve correctness while minimizing unnecessary context, tool-output tokens, r
 - Never trade correctness, completeness, or necessary reasoning depth for token savings.
 - Prefer repository skills for detailed recurring workflows so their full instructions are loaded only when relevant.
 
+### Technical writing standard
+
+- Write briefs and reports in short, active sentences with stable terminology. Separate FACT (evidence), HYPOTHESIS and RECOMMENDATION.
+- Simple or conversational requests: answer directly, no mandatory template. For missions and procedures use `STATUS / RESULT / CHANGES / VERIFICATION / RISKS / NEXT ACTION` (PASS / FAIL / BLOCKED / PARTIAL / NOT MEASURED) and the brief fields `TASK / OBJECTIVE / SCOPE / PROCEDURE / CONSTRAINTS / STOP CONDITIONS / VERIFICATION / REPORT`.
+- Report only commands actually run and real results. Token or quota savings stay `NOT MEASURED` without a comparable measurement.
+- Load `docs/TECHNICAL_WRITING_STANDARD.md` from the stack checkout only on demand. This standard grants no permission, does not change routing or the orchestrator-only contract, and does not load MCP tools.
+
 ### Durable task state
 
 - For long-running, multi-milestone, interruption-prone, or multi-agent work, maintain one concise durable task-state file so a fresh session can resume without replaying the full conversation.

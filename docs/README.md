@@ -24,6 +24,7 @@ Start here when installing, updating, troubleshooting or extending the Codex Con
 | Save common Codex CLI 0.164 workflows in presets | [CLI 0.164 preset templates](CODEX_0164_PRESETS.md) |
 | Safely isolate parallel workers and retire linked worktrees | [Guarded worktree lifecycle](CODEX_WORKTREES.md) |
 | Plan a two-writer Luna wave before creating worktrees | [Opt-in worktree orchestration](WORKTREE_ORCHESTRATION_V1.md) |
+| Write briefs and reports with the compact technical writing standard | [Standard](TECHNICAL_WRITING_STANDARD.md) · [Before/after examples](TECHNICAL_WRITING_EXAMPLES.md) |
 | Troubleshoot Codex and PowerShell on Windows | [Windows troubleshooting](WINDOWS_TROUBLESHOOTING.md) |
 | Review the Claude Pro layer | [Claude Pro stack](CLAUDE_PRO_STACK.md) · [Claude Pro quick start](../CLAUDE_PRO.md) |
 | Review older release decisions | [DevDay 2026](DEVDAY_2026_UPDATE.md) · [Optional experiments](OPTIONAL_EXPERIMENTS.md) |

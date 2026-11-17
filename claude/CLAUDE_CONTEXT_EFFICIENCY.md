@@ -48,6 +48,13 @@ Preserve correctness while minimizing unnecessary context, repeated work, tool-o
 - Keep global instructions concise. Put project-specific conventions in the repository and detailed recurring procedures in skills or path-scoped rules.
 - For long, interruption-prone work, maintain one concise durable task-state file. Do not create one for trivial tasks.
 
+## Technical writing
+
+- Use short, active sentences and stable terms. Separate FACT (evidence), HYPOTHESIS and RECOMMENDATION.
+- Answer simple requests directly. For missions and procedures report `STATUS / RESULT / CHANGES / VERIFICATION / RISKS / NEXT ACTION` (PASS / FAIL / BLOCKED / PARTIAL / NOT MEASURED).
+- Report only commands actually run. Token or quota savings stay `NOT MEASURED` without a comparable measurement.
+- Load `docs/TECHNICAL_WRITING_STANDARD.md` only on demand. It grants no permission and does not change routing or MCP loading.
+
 ## Parallelism
 
 - Maximum configured concurrent subagents: 2.
