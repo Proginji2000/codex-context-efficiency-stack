@@ -28,18 +28,20 @@ Prompt remplacé : marqué `superseded` (ancien texte archivé en commentaire, j
 À CHAQUE jalon réel sur une carte, le coordinateur met à jour les TROIS éléments (pas seulement le commentaire) :
 1. **Description** : ligne `STATUS` en tête + prompt actif/version ; ancien contenu archivé en commentaire avant remplacement. Le service ne modifie jamais la description : c'est le coordinateur.
 2. **Commentaire** : bilan STATUS / RESULT / CHANGES / VERIFICATION / RISKS / NEXT ACTION + références GitHub (SHA, branche, URL) ; « local / non publié » si non publié.
-3. **Position** : déplacer la carte dans la liste de l'état réel, après vérification de la liste courante.
+3. **Position** : déplacer la carte dans la liste de l'état réel, puis RELIRE liste et description pour vérifier.
 
-| État réel | Liste |
+| Liste | Sens (directive de Quentin, 2026-12-01) |
 |---|---|
-| Non démarré | Backlog / À faire |
-| Exécution réellement en cours | En cours |
-| Livré, en qualification | Qualification / Tests |
-| Prompt/commande remis, retour d'un humain, opérateur ou autre IA attendu | Attente de retour |
-| Blocage réel prouvé (prérequis manquant, mission `blocked`) | Bloqué |
-| Preuve de succès dans le périmètre (jamais PARTIAL/BLOCKED) | Terminé |
+| Backlog | suspendu / futur |
+| À faire | préparé, non lancé |
+| Prêt à exécuter | autorisation explicite versionnée — liste FUTURE : ne pas créer ni activer avant qualification |
+| En cours | exécution réelle |
+| Qualification / Tests | contrôles en cours |
+| Attente de retour | prompt ou commande transmis, rapport effectivement attendu |
+| Bloqué | décision, dépendance ou intervention requise |
+| Terminé | résultat accepté dans le périmètre et clôture (preuve de succès ; jamais PARTIAL/BLOCKED) |
 
-Règles : « Attente de retour » = attente d'un retour externe ; une attente du moteur (`waiting` : quota ou délai) n'est PAS une attente de retour. Ne pas écraser une position choisie par Quentin sans raison de jalon : en cas de divergence, la signaler. Capacités différées : les isoler sur leur propre carte plutôt que de laisser une carte « Terminé » ambiguë.
+Règles : un PARTIAL n'implique PAS systématiquement « Attente de retour » : choisir selon la prochaine action réelle. Une attente du moteur (`waiting` : quota ou délai) n'est pas une attente de retour. Respecter les décisions humaines : ne pas écraser une position choisie par Quentin sans raison de jalon (signaler la divergence), pas de réouverture automatique, pas de mutation en boucle, aucun lancement implicite. Capacités différées : les isoler sur leur propre carte plutôt que de laisser une carte « Terminé » ambiguë.
 
 ## Missions P21 et références GitHub
 
