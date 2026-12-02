@@ -10,7 +10,7 @@ Chantier P21-GITHUB-PERSIST-01. Ce document est la référence versionnée ; CLA
 4. Avant toute publication : `push --dry-run`, puis `push`, puis relecture distante (`repo-fetch SLUG BRANCHE`) comparant le SHA.
 5. Le contrôle de secrets du broker (code 6) n'est jamais contourné. Un dépôt bloqué par ce contrôle reste non publié (voir agent-workspace).
 6. Le broker n'a pas de verbe d'édition de corps d'issue ni de fusion : un corps d'issue ne se met à jour que par l'opérateur ou ChatGPT ; le coordinateur ajoute un commentaire (`issue-comment`, dry-run d'abord).
-7. Une consolidation de branches passe par une PR (`pr-create`, dry-run d'abord), jamais par un changement de branche par défaut sans autorisation explicite.
+7. Une consolidation de branches passe par une PR. `pr-create` ne dispose pas de dry-run : vérifier préalablement le dépôt, les branches source et cible, le diff, les contrôles de confidentialité et l'autorisation de création ; relire la PR après création. Fusion et changement de branche par défaut uniquement sur autorisation explicite, sans contournement des protections.
 8. Distinguer trois états dans tout rapport : branche publiée / intégration acceptée / déploiement. « local / non publié » sinon.
 9. Aucune publication des lots RW R3.1 A–D ni du moteur agent-workspace sans décision explicite de Quentin.
 
