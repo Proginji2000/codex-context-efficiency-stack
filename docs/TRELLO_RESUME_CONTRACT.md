@@ -6,13 +6,14 @@ Périmètre qualifié : tableau privé « Développement & Homelab » uniquement
 ## Accès (FAIT, qualifié le 2026-12-01)
 
 - Claude Code (VM9501) : connecteur claude.ai Trello (`trelloRead*`, `trelloWrite*`). Lecture et écriture réelles contrôlées.
-- Codex : aucun MCP Trello (`codex mcp list` : aw-engine, aw-memory, aw-memory-v18). Accès direct : NON. Accès délégué : le coordinateur Claude lit/écrit Trello pour les jobs.
-- Aucun jeton dans les prompts, cartes, dépôts ni journaux. Les workers ne reçoivent aucun jeton Trello.
+- Codex : aucun MCP Trello. Accès direct : NON. Accès délégué : le coordinateur Claude lit/écrit Trello pour les jobs.
+- Service `p21-trello-sync` (VM9501, systemd, compte Trello principal, tableau Homelab seul) : synchronisation sortante déterministe, sans IA. Qualifié le 2026-12-01 (commentaire + déplacement automatiques prouvés sur la carte https://trello.com/c/ZlJdF27x).
+- Aucun jeton dans les prompts, cartes, dépôts ni journaux. Ne jamais afficher `/etc/p21-trello-sync/env`. Les workers ne reçoivent aucun jeton Trello.
 
 ## Carte stable par chantier
 
 Champs : projet, identifiant mission/prompt, état, responsable, objectif, périmètre autorisé, prompt actif + version, critères de réussite, dernier résultat, preuves, liens GitHub, branche/commit, prochaine action.
-Prompt remplacé : marqué `superseded`. Texte historique manquant : marqué `résumé` + incertitude.
+Prompt remplacé : marqué `superseded` (ancien texte archivé en commentaire, jamais perdu). Texte historique manquant : marqué `résumé` + incertitude.
 
 ## Reprise (« reprends le projet X dans Trello »)
 
@@ -22,18 +23,55 @@ Prompt remplacé : marqué `superseded`. Texte historique manquant : marqué `r�
 4. Ambiguïté substantielle ou divergence : la signaler, sans écraser une décision de Quentin.
 5. « Attente de retour » ne prouve ni lancement ni autorisation d'exécuter. Une double exécution est évitée par l'identifiant de mission et le rapprochement avec les jobs P21.
 
+## Directive de synchronisation — description, commentaires, position (globale, 2026-12-02)
+
+À CHAQUE jalon réel sur une carte, le coordinateur met à jour les TROIS éléments (pas seulement le commentaire) :
+1. **Description** : ligne `STATUS` en tête + prompt actif/version ; ancien contenu archivé en commentaire avant remplacement. Le service ne modifie jamais la description : c'est le coordinateur.
+2. **Commentaire** : bilan STATUS / RESULT / CHANGES / VERIFICATION / RISKS / NEXT ACTION + références GitHub (SHA, branche, URL) ; « local / non publié » si non publié.
+3. **Position** : déplacer la carte dans la liste de l'état réel, après vérification de la liste courante.
+
+| État réel | Liste |
+|---|---|
+| Non démarré | Backlog / À faire |
+| Exécution réellement en cours | En cours |
+| Livré, en qualification | Qualification / Tests |
+| Prompt/commande remis, retour d'un humain, opérateur ou autre IA attendu | Attente de retour |
+| Blocage réel prouvé (prérequis manquant, mission `blocked`) | Bloqué |
+| Preuve de succès dans le périmètre (jamais PARTIAL/BLOCKED) | Terminé |
+
+Règles : « Attente de retour » = attente d'un retour externe ; une attente du moteur (`waiting` : quota ou délai) n'est PAS une attente de retour. Ne pas écraser une position choisie par Quentin sans raison de jalon : en cas de divergence, la signaler. Capacités différées : les isoler sur leur propre carte plutôt que de laisser une carte « Terminé » ambiguë.
+
+## Missions P21 et références GitHub
+
+- Lier une mission à sa carte par un commentaire d'un membre autorisé, non édité : `P21-LINK v1` / `mission: <id>` / `version: <n>`. Une mission = une carte.
+- Référence GitHub validée : après vérification broker (`repo-fetch`), commentaire `P21-REF v1` / `mission: <id>` / `github: <slug>@<branche> <sha40>`. Sans référence : « aucune référence validée ». Aucun secret, jamais d'objectif brut.
+- Ne jamais lier ni relancer les missions historiques sans demande explicite.
+
+## Synchronisation automatique (service p21-trello-sync, mode sync)
+
+Le service publie un commentaire `[p21-sync:…]` par changement d'état d'une mission liée (idempotent) et déplace la carte seulement selon la table de correspondance configurée, depuis une liste autorisée ou celle posée par la synchro :
+
+| État mission P21 | Action | Statut |
+|---|---|---|
+| `completed` + acceptation `pass` | → Terminé | QUALIFIÉ (réel) |
+| `blocked` | → Bloqué | configuré, non encore observé en réel |
+| `active` | → En cours | configuré, non encore observé en réel |
+| `waiting` (quota/délai moteur), `paused`, `draft` | aucun déplacement | attente moteur ≠ attente de retour |
+| `cancelled`, `failed`, `completed` sans `pass` | aucun déplacement | décision humaine ou succès non prouvé |
+
+Admission Trello → P21 : DÉSACTIVÉE. Elle ne s'active que pour une mission métier expressément autorisée (procédure dans le dépôt p21-trello-sync, docs/ADMISSION_RUNBOOK.md).
+
 ## Synchronisation
 
-- Avant remise d'un prompt ou d'une commande opérateur : consigner texte exact (hors secrets), destinataire, date, conversation NOUVELLE/ACTUELLE, identifiant, état.
+- Avant remise d'un prompt ou d'une commande opérateur : consigner texte exact (hors secrets), destinataire, date, conversation NOUVELLE/ACTUELLE, identifiant, état ; déplacer la carte en « Attente de retour ».
 - États : En cours ; Qualification / Tests ; Attente de retour ; Bloqué ; Terminé (preuve de succès dans le périmètre seulement). PARTIAL/BLOCKED restent ouverts.
-- À chaque jalon : publier via le broker si autorisé, puis reporter références + compte rendu (STATUS / RESULT / CHANGES / VERIFICATION / RISKS / NEXT ACTION).
-- Non publié = écrire « local / non publié ». Ne jamais prétendre avoir publié.
+- À chaque jalon : publier via le broker si autorisé, puis reporter références + compte rendu. Non publié = « local / non publié ». Ne jamais prétendre avoir publié.
 - Mutations déterministes, idempotentes, sans appel IA, sans boucle. Interventions manuelles de Quentin préservées.
 - Trello indisponible : le travail autorisé continue ; les mises à jour restent en attente (à reprendre à la prochaine reprise).
-- Seul le coordinateur écrit dans Trello pour les jobs délégués.
+- Seul le coordinateur écrit dans Trello pour les jobs délégués ; Codex n'a aucun accès direct.
 
 ## Limites connues
 
-- Pas de webhook ni de synchronisation automatique : les mises à jour sont faites par le coordinateur à la reprise et aux jalons.
+- Pas de webhook : cadence 60 s côté service ; ChatGPT relit Trello à la demande (pas de callback).
 - Le connecteur ne permet ni pièce jointe fiable ni champ personnalisé exploité ici ; les preuves sont des liens/textes dans les commentaires.
-- Le connecteur Trello Claude est lié au compte de Quentin : droits = ceux du compte ; ne s'étend pas aux autres tableaux sans autorisation.
+- Le jeton Trello porte les droits du compte (3 autres tableaux accessibles, acceptés) : le service limite lui-même l'activité au tableau configuré.
