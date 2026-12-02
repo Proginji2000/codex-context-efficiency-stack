@@ -56,8 +56,8 @@ Le service publie un commentaire `[p21-sync:…]` par changement d'état d'une m
 | État mission P21 | Action | Statut |
 |---|---|---|
 | `completed` + acceptation `pass` | → Terminé | QUALIFIÉ (réel) |
-| `blocked` | → Bloqué | configuré, non encore observé en réel |
-| `active` | → En cours | configuré, non encore observé en réel |
+| `blocked` | → Bloqué | bloc préparé, non appliqué ni observé en réel |
+| `active` | → En cours | bloc préparé, non appliqué ni observé en réel |
 | `waiting` (quota/délai moteur), `paused`, `draft` | aucun déplacement | attente moteur ≠ attente de retour |
 | `cancelled`, `failed`, `completed` sans `pass` | aucun déplacement | décision humaine ou succès non prouvé |
 
@@ -68,7 +68,7 @@ Admission Trello → P21 : DÉSACTIVÉE. Elle ne s'active que pour une mission m
 - Avant remise d'un prompt ou d'une commande opérateur : consigner texte exact (hors secrets), destinataire, date, conversation NOUVELLE/ACTUELLE, identifiant, état ; déplacer la carte en « Attente de retour ».
 - États : En cours ; Qualification / Tests ; Attente de retour ; Bloqué ; Terminé (preuve de succès dans le périmètre seulement). PARTIAL/BLOCKED restent ouverts.
 - À chaque jalon : publier via le broker si autorisé, puis reporter références + compte rendu. Non publié = « local / non publié ». Ne jamais prétendre avoir publié.
-- Mutations déterministes, idempotentes, sans appel IA, sans boucle. Interventions manuelles de Quentin préservées.
+- Mutations déterministes, idempotentes, sans appel IA, sans boucle. Protection conditionnelle des positions : le premier déplacement depuis une liste autorisée peut modifier un choix manuel ; voir docs/STATE_MAPPING.md dans p21-trello-sync. Le coordinateur vérifie l'état humain avant toute liaison.
 - Trello indisponible : le travail autorisé continue ; les mises à jour restent en attente (à reprendre à la prochaine reprise).
 - Seul le coordinateur écrit dans Trello pour les jobs délégués ; Codex n'a aucun accès direct.
 

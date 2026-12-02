@@ -4,8 +4,8 @@ Chantier P21-GITHUB-PERSIST-01. Ce document est la référence versionnée ; CLA
 
 ## Règles (FAIT = vérifié le 2026-12-02)
 
-1. GitHub passe uniquement par le broker `sudo -n -u gh-broker /usr/local/libexec/aw-gh <verbe>`. Jamais `gh`, `git push` direct ni lecture des identifiants.
-2. Seul le coordinateur Claude publie. Les workers (Codex ou Claude délégués) ne touchent pas GitHub.
+1. Depuis les machines P21, GitHub passe uniquement par le broker `sudo -n -u gh-broker /usr/local/libexec/aw-gh <verbe>`. Jamais `gh`, `git push` direct ni lecture des identifiants.
+2. Dans P21, seul le coordinateur Claude publie. Les workers (Codex ou Claude délégués) ne touchent pas GitHub. Les interventions GitHub de l'opérateur ou de ChatGPT via son connecteur restent possibles sur autorisation explicite, sans contournement des protections ni du contrôle de secrets. Réconcilier ensuite les références distantes avec le workspace local.
 3. Branches de travail `p21/*` ; fast-forward seulement ; pas de force-push, pas de fusion par le broker.
 4. Avant toute publication : `push --dry-run`, puis `push`, puis relecture distante (`repo-fetch SLUG BRANCHE`) comparant le SHA.
 5. Le contrôle de secrets du broker (code 6) n'est jamais contourné. Un dépôt bloqué par ce contrôle reste non publié (voir agent-workspace).
@@ -14,21 +14,23 @@ Chantier P21-GITHUB-PERSIST-01. Ce document est la référence versionnée ; CLA
 8. Distinguer trois états dans tout rapport : branche publiée / intégration acceptée / déploiement. « local / non publié » sinon.
 9. Aucune publication des lots RW R3.1 A–D ni du moteur agent-workspace sans décision explicite de Quentin.
 
-## Index des versions de référence (état relevé le 2026-12-02)
+## Index des versions de référence (état relevé le 2026-12-02 après consolidation)
+
+L'issue [#139](https://github.com/Proginji2000/codex-context-efficiency-stack/issues/139) porte le jalon courant ; cet index est un instantané daté, à rapprocher des branches distantes et des versions réellement déployées à chaque reprise.
 
 | Dépôt / objet | Référence | État |
 |---|---|---|
 | p21-trello-sync (déployé) | release 87d388226407 (`/opt/p21-trello-sync/current`) | service actif, mode sync, admission désactivée |
-| p21-trello-sync (branche) | `p21/closure-20261202` @ 5dad387 | branche de travail ; branche par défaut distante `p21/initial` obsolète |
+| p21-trello-sync (référence distante) | `p21/initial` @ 51c171a | PR #1 fusionnée ; code déployé inchangé, documentation à jour ; nom historique conservé |
 | agent-workspace (service vivant) | checkout détaché @ 0da670f | dépôt distant vide : publication bloquée par le contrôle de secrets |
-| stack de contrat | `p21/trello-closure-20261202` @ f928116 + cette branche | PR #14 ouverte depuis octobre (non traitée ici) |
+| stack de contrat | `main` (PR #144, merge 42e8ef0) | contrats intégrés ; PR #14 ouverte depuis octobre (non traitée ici) |
 | emerald-extended | main aba29f6 ; `integration/ee-20261129` acd8c4b | aucune PR |
 | rustified-windows (réel) | main c3d81a8c | outillage dans la branche `p21/tooling`, non publié |
 | RW R3.1 A–D | `integration/r31` (local) | non publié par instruction ; aucune trace moteur (0 job, 0 run) |
 
 ## Décisions opérateur attendues
 
-- p21-trello-sync : changer la branche par défaut (obsolète `p21/initial`) après PR de consolidation.
+- p21-trello-sync : consolidation PASS (PR #1) ; pas de changement de branche par défaut nécessaire.
 - agent-workspace : traiter le blocage du contrôle de secrets (hors périmètre agents).
 - RW R3.1 : décider de la publication.
-- Corps de l'issue #139 : mise à jour manuelle (le broker ne l'édite pas) ; le coordinateur commente.
+- Corps de l'issue #139 : maintenu par l'opérateur/ChatGPT aux jalons (le broker ne l'édite pas) ; le coordinateur commente et signale l'édition requise.
