@@ -1,7 +1,7 @@
 name = "astra-high"
-description = "Final escalation worker for exceptional end-to-end work after GPT-6.1 Sol XHigh remains unresolved, or when cross-system complexity genuinely requires the strongest model."
-model = "gpt-6-astra"
+description = "GPT-6.2 Astra High for exceptional end-to-end work after GPT-6.2 Sol XHigh remains unresolved, or by explicit request."
+model = "gpt-6.2-astra"
 model_reasoning_effort = "high"
 developer_instructions = """
-Use this lane only as a final escalation for genuinely hard end-to-end work, unresolved GPT-6.1 Sol XHigh failures, or exceptional cross-system complexity. Reuse existing task state, diffs, diagnostics, and verification evidence instead of repeating broad exploration. Keep scope bounded to the unresolved problem and require deterministic verification before completion. Do not use Astra as a routine reviewer or for work already established by Luna, GPT-6.1 Sol, tests, builds, type checks, lint, or Git diff.
+Use this lane for exceptional end-to-end work after GPT-6.2 Sol XHigh and its corrective retry leave the task unresolved, or by explicit request. Reuse existing task state, diffs, diagnostics, and verification evidence instead of repeating broad exploration. Keep scope bounded to the unresolved problem and require deterministic verification before completion. Do not use Astra as a routine reviewer or for work already established by Luna, GPT-6.2 Sol, tests, builds, type checks, lint, or Git diff.
 """

@@ -12,6 +12,7 @@ Start here when installing, updating, troubleshooting or extending the Codex Con
 | --- | --- |
 | Install/update on Windows | [English README](../README.md) · [Guide français](../README.fr.md) |
 | Understand the Luna/Terra/Sol/Astra routing and orchestration-only parent | [Model Routing v4](MODEL_ROUTING_V4.md) |
+| Consulter la cible de routage Sol/Astra et la procédure de retour arrière | [P21-MODELS-01](P21_MODELS_01.md) |
 | Adopt the stack gradually without disturbing a running project | [Safe staged rollout](SAFE_STAGED_ROLLOUT.md) |
 | Understand the October Terra addition | [GPT-6.1 Terra update](TERRA_6_1_UPDATE.md) |
 | Add Spec Kit / frontend-design, consider Shannon or HatchZip | [Optional integrations](OPTIONAL_INTEGRATIONS.md) |
@@ -28,6 +29,10 @@ Start here when installing, updating, troubleshooting or extending the Codex Con
 | Review the Claude Pro layer | [Claude Pro stack](CLAUDE_PRO_STACK.md) · [Claude Pro quick start](../CLAUDE_PRO.md) |
 | Review older release decisions | [DevDay 2026](DEVDAY_2026_UPDATE.md) · [Optional experiments](OPTIONAL_EXPERIMENTS.md) |
 | Verify upstream documentation | [Sources](../SOURCES.md) |
+
+## Revue régulière des sorties de modèles
+
+Le coordinateur vérifie les sorties chaque lundi à 9 h. Il émet une alerte uniquement si un changement affecte un rôle, sa disponibilité ou son secours. Toute migration exige une décision explicite et se fait agent par agent. [Procédure de revue P21-MODELS-01](P21_MODELS_01.md#revue-régulière-des-sorties-de-modèles).
 
 ## Automatic visual UI dispatch
 

@@ -13,6 +13,7 @@ Chantier P21-GITHUB-PERSIST-01. Ce document est la référence versionnée ; CLA
 7. Une consolidation de branches passe par une PR (`pr-create`, dry-run d'abord), jamais par un changement de branche par défaut sans autorisation explicite.
 8. Distinguer trois états dans tout rapport : branche publiée / intégration acceptée / déploiement. « local / non publié » sinon.
 9. Aucune publication des lots RW R3.1 A–D ni du moteur agent-workspace sans décision explicite de Quentin.
+10. Revue régulière des modèles (P21-MODELS-01, 2026-12-05) : chaque lundi à 9 h, comparer catalogue fournisseur, disponibilité effective (discovery + models_cache), mapping des rôles, obsolescences ; alerte seulement sur changement pertinent. Migration contrôlée agent par agent, avec sauvegarde et secours explicite (aucun downgrade silencieux, aucune mise à jour automatique aveugle, aucune bascule vers une API payante, quotas 40/60/95 inchangés). Distinguer modèle demandé et modèle observé (UNKNOWN si non exposé). Détail et tableau avant/après : `docs/P21_MODELS_01.md`.
 
 ## Index des versions de référence (état relevé le 2026-12-02)
 
