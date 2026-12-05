@@ -17,10 +17,11 @@ $lanes = [ordered]@{
     'terra-medium'     = @('gpt-6.1-terra', 'medium')
     'terra-high'       = @('gpt-6.1-terra', 'high')
     'ui-implementer'   = @('gpt-6.1-terra', 'medium')
-    'sol-high'         = @('gpt-6.1-sol', 'high')
-    'sol-xhigh'        = @('gpt-6.1-sol', 'xhigh')
-    'astra-high'       = @('gpt-6-astra', 'high')
+    'sol-high'         = @('gpt-6.2-sol', 'high')
+    'sol-xhigh'        = @('gpt-6.2-sol', 'xhigh')
+    'astra-high'       = @('gpt-6.2-astra', 'high')
     'sol6-legacy-high' = @('gpt-6-sol', 'high')
+    'sol61-legacy-high' = @('gpt-6.1-sol', 'high')
 }
 
 Write-Host "`n[Codex CLI]"

@@ -15,10 +15,11 @@ $laneFiles = [ordered]@{
     'terra-medium'     = @((Join-Path $agentDir 'terra-medium.toml'),'gpt-6.1-terra','medium')
     'terra-high'       = @((Join-Path $agentDir 'terra-high.toml'),'gpt-6.1-terra','high')
     'ui-implementer'   = @((Join-Path $agentDir 'ui-implementer.toml'),'gpt-6.1-terra','medium')
-    'sol-high'         = @((Join-Path $agentDir 'sol-high.toml'),'gpt-6.1-sol','high')
-    'sol-xhigh'        = @((Join-Path $agentDir 'sol-xhigh.toml'),'gpt-6.1-sol','xhigh')
-    'astra-high'       = @((Join-Path $agentDir 'astra-high.toml'),'gpt-6-astra','high')
+    'sol-high'         = @((Join-Path $agentDir 'sol-high.toml'),'gpt-6.2-sol','high')
+    'sol-xhigh'        = @((Join-Path $agentDir 'sol-xhigh.toml'),'gpt-6.2-sol','xhigh')
+    'astra-high'       = @((Join-Path $agentDir 'astra-high.toml'),'gpt-6.2-astra','high')
     'sol6-legacy-high' = @((Join-Path $agentDir 'sol6-legacy-high.toml'),'gpt-6-sol','high')
+    'sol61-legacy-high' = @((Join-Path $agentDir 'sol61-legacy-high.toml'),'gpt-6.1-sol','high')
 }
 
 Write-Host "Codex home: $CodexHome"
@@ -55,8 +56,9 @@ if (Test-Path $agents) {
         'GPT-6.1 Terra'    = 'GPT-6.1 Terra'
         'terra-medium'     = 'terra-medium'
         'ui-implementer'   = 'ui-implementer'
-        'GPT-6.1 Sol'      = 'GPT-6.1 Sol'
+        'GPT-6.2 Sol'      = 'GPT-6.2 Sol'
         'sol-xhigh'        = 'sol-xhigh'
+        'sol61-legacy-high' = 'sol61-legacy-high'
         'Quota discipline' = 'Quota discipline'
         'Code Review Graph'= 'Code Review Graph'
         'Orchestrator-only contract' = '### Orchestrator-only contract'

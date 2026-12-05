@@ -65,11 +65,23 @@ Toute migration exige une décision explicite. Interdisez les mises à jour auto
 3. Vérifiez le modèle demandé et le modèle observé lors du prochain vrai job après restauration.
 4. Retirez le secours temporaire après confirmation de la reprise.
 
+## États réels au 5 décembre 2026 (v2)
+
+| Élément | État | Preuve |
+| --- | --- | --- |
+| Registre vivant (`engine_agents`) | **FAIT.** Aligné sur le tableau « Après » ; `codex-dev` reste au tier 2. | `engine_supervise` : modèles et efforts relevés après la migration |
+| Profils Codex locaux (`~/.codex/agents`) | **FAIT.** `sol-high`, `sol-xhigh` en `gpt-6.2-sol` ; `astra-high` en `gpt-6.2-astra` ; `sol61-legacy-high` ajouté. | Validation `tomllib` |
+| Graine du moteur (`registry.js`) | **FAIT** en candidat : commit `14d9aafe092636db04822f46640341c798e5d9ea`, tests ciblés 47/47. **Non publiée** : le contrôle de secrets du broker (code 6) refuse l'historique de `agent-workspace` à cause d'une fixture de test ancienne (`6d07fd4`) ; le dépôt distant est vide. Décision opérateur requise. | `aw-gh push --dry-run` |
+| Déploiement de la graine | **À FAIRE** par `operator/P21_MODELS_01_DEPLOY.sh` (root, après quiescence, `check` puis `apply`). Le registre vivant n'est pas modifié par ce déploiement (la graine est idempotente) ; il aligne le code sur l'état déjà configuré. | Bloc livré, non exécuté |
+| Scripts PowerShell | **FAIT** (statique) : `update-codex-global.ps1` copie et référence `sol61-legacy-high` ; `verify-stack.ps1` et `verify-staged-profile.ps1` attendent les modèles 6.2 ; `audit-project-inheritance.ps1` reconnaît les modèles 6.2. | Accolades équilibrées, aucun ancien modèle attendu hors profils legacy. `pwsh` absent sur VM9501 : aucune exécution. |
+| Modèle demandé / observé | **FAIT** pour `codex-dev` (run documentaire : demandé `gpt-6.2-sol`, journal de session Codex `gpt-6.2-sol`) ; `UNKNOWN` pour les autres rôles. | Journal de session Codex |
+
+**RÈGLE.** « Demandé » vient de la configuration du moteur. « Observé » vient d'une trace d'exécution du fournisseur. Ne présentez jamais le premier comme le second.
+
 ## Limites
 
-- **FAIT.** Le lot couvre la documentation et les modèles TOML locaux. Le routage actif, l’abonnement et la planification restent à vérifier.
-- **FAIT.** L’installateur global actuel ne copie pas `sol61-legacy-high.toml`.
-  Les deux vérificateurs PowerShell attendent encore les anciens modèles pour Sol et Astra.
-  Alignez ces scripts avant de qualifier le déploiement. [Installateur](../scripts/update-codex-global.ps1), [vérificateur global](../scripts/verify-stack.ps1), [vérificateur du profil isolé](../scripts/verify-staged-profile.ps1).
-- **HYPOTHÈSE.** La disponibilité peut varier selon la version de la CLI et l’abonnement. Confirmez-la pour chaque agent avant migration.
+- **FAIT.** Le routage actif dépend du registre vivant ; la graine ne sert qu'aux nouvelles installations.
+- **FAIT.** Les scripts PowerShell n'ont pas été exécutés (`pwsh` absent de VM9501) ; leur qualification se fait sur le PC principal lors de la prochaine mise à jour du profil.
+- **FAIT.** Le dépôt `agent-workspace` reste non publié tant que le contrôle de secrets bloque son historique (voir `GITHUB_MAINTENANCE_CONTRACT.md`).
+- **HYPOTHÈSE.** La disponibilité peut varier selon la version de la CLI et l'abonnement. Confirmez-la pour chaque agent avant migration.
 - **NOT MEASURED.** Impact sur les quotas, la latence et la qualité des résultats.
