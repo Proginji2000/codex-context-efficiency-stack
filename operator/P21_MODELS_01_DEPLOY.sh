@@ -70,13 +70,13 @@ if [[ $ALREADY -eq 0 ]]; then
 fi
 
 echo "== 1. Quiescence officielle (pre-restart-check + aw-quiescence V6)"
-SNAP=$(mktemp /var/tmp/p21-models01-snap-XXXXXX.json); chmod 644 "$SNAP"
+SNAP=$("${Q[@]}" mktemp /var/tmp/p21-models01-snap-XXXXXX.json)   # créé par codex-qualif (écrit par aw-quiescence sous cette identité)
 if ! official_quiescence "$SNAP"; then
   if [[ $MODE == check ]]; then echo "  NON SAFE maintenant : du travail est actif. Rien n'est modifié ; relancer le check plus tard. Ne rien annuler."; exit 1; fi
   ko "travaux actifs : aucun arrêt, aucune modification"
 fi
 ok "SAFE (les tâches en attente seront préservées)"
-HB=$(mktemp /var/tmp/p21-models01-hist-XXXXXX.json); hist save "$HB"
+HB=$("${Q[@]}" mktemp /var/tmp/p21-models01-hist-XXXXXX.json); hist save "$HB"
 
 if [[ $MODE == check ]]; then
   echo "== FIN (check) : rien modifié. Étape suivante : P21_MODE=apply — journal $LOG"; exit 0
@@ -105,7 +105,7 @@ T0=$(date -u '+%Y-%m-%d %H:%M:%S'); sudo systemctl stop $SVC; STOPPED=1
 for i in $(seq 1 30); do systemctl is-active --quiet $SVC || break; sleep 1; done
 if systemctl is-active --quiet $SVC; then ko "le service ne s'est pas arrêté en 30 s : rien n'a été modifié"; fi
 ok "service arrêté : plus d'admission ni de dispatch"
-SNAP2=$(mktemp /var/tmp/p21-models01-snap2-XXXXXX.json); chmod 644 "$SNAP2"
+SNAP2=$("${Q[@]}" mktemp /var/tmp/p21-models01-snap2-XXXXXX.json)
 official_quiescence "$SNAP2" || ko "du travail est apparu pendant l'arrêt : service relancé sur le code précédent, aucune modification"
 SWITCHED=1
 "${Q[@]}" git -C $P checkout -q --detach "$CAND" && [[ $("${Q[@]}" git -C $P rev-parse HEAD) == "$CAND" ]] && ok "checkout vivant -> ${CAND:0:7}" || ko "checkout du candidat"
