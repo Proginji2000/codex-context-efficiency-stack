@@ -25,7 +25,8 @@ rollback(){  # code précédent seulement ; la base n'est JAMAIS restaurée (auc
   echo "  ROLLBACK : retour au code $OLD"
   sudo systemctl stop $SVC || true
   "${Q[@]}" git -C $P checkout -q --detach "$OLD" || { echo "  ROLLBACK ECHEC checkout : intervention manuelle, voir $BK"; exit 3; }
-  SWITCHED=0; sudo systemctl start $SVC; STOPPED=0
+  SWITCHED=0
+  if sudo systemctl start $SVC; then STOPPED=0; else echo "  ROLLBACK ECHEC systemctl start : intervention manuelle, voir $BK"; exit 3; fi
   if health && [[ $("${Q[@]}" git -C $P rev-parse HEAD) == "$OLD" ]]; then echo "  ROLLBACK OK : service sain sur $OLD"; else echo "  ROLLBACK : service non sain, journalctl -u $SVC -n 50"; fi
 }
 ko(){ echo "  STOP $*"; [[ $SWITCHED -eq 1 ]] && rollback; exit 1; }
@@ -109,12 +110,14 @@ SNAP2=$("${Q[@]}" mktemp /var/tmp/p21-models01-snap2-XXXXXX.json)
 official_quiescence "$SNAP2" || ko "du travail est apparu pendant l'arrêt : service relancé sur le code précédent, aucune modification"
 SWITCHED=1
 "${Q[@]}" git -C $P checkout -q --detach "$CAND" && [[ $("${Q[@]}" git -C $P rev-parse HEAD) == "$CAND" ]] && ok "checkout vivant -> ${CAND:0:7}" || ko "checkout du candidat"
-sudo systemctl start $SVC; STOPPED=0
+if sudo systemctl start $SVC; then STOPPED=0; else ko "systemctl start a échoué"; fi
 health && ok "API saine" || ko "service non sain après 60 s"
 
 echo "== 4. Vérifications après démarrage (échec = retour au code précédent, base intacte)"
 systemctl is-active --quiet $SVC && ok "$SVC actif (PID $(systemctl show -p MainPID --value $SVC))" || ko "$SVC inactif"
-[[ $(ps -o user= -p "$(systemctl show -p MainPID --value $SVC)") == "$U" ]] && ok "processus sous $U" || ko "processus pas sous $U"
+MPID=$(systemctl show -p MainPID --value $SVC); UIDN=$(id -u "$U")
+PROC_UID=$(ps -o uid= -p "$MPID" 2>/dev/null | tr -d ' ' || true)
+[[ $MPID =~ ^[1-9][0-9]*$ && $PROC_UID == "$UIDN" ]] && ok "processus $MPID sous UID $UIDN ($U)" || ko "processus $MPID UID '${PROC_UID:-?}' différent de $UIDN ($U)"
 [[ $("${Q[@]}" git -C $P rev-parse HEAD) == "$CAND" ]] && ok "HEAD vivant = candidat" || ko "HEAD vivant différent du candidat"
 hist verify "$HB" && ok "jobs/tasks/runs préservés, registre identique" || ko "histoire ou registre modifié"
 "${Q[@]}" "$NODE" "$QSC" compare "$SNAP" >/dev/null && ok "tâches en attente préservées (aw-quiescence compare)" || ko "tâche en attente perdue ou modifiée"
