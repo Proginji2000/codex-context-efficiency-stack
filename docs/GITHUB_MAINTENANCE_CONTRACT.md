@@ -21,7 +21,7 @@ Chantier P21-GITHUB-PERSIST-01. Ce document est la référence versionnée ; CLA
 |---|---|---|
 | p21-trello-sync (déployé) | release 87d388226407 (`/opt/p21-trello-sync/current`) | service actif, mode sync, admission désactivée |
 | p21-trello-sync (branche) | `p21/closure-20261202` @ 5dad387 | branche de travail ; branche par défaut distante `p21/initial` obsolète |
-| agent-workspace (service vivant) | checkout détaché @ 0da670f | dépôt distant vide : publication bloquée par le contrôle de secrets |
+| agent-workspace (service vivant) | checkout détaché (fdc9882 au 2026-12-06) | dépôt distant privé non vide (id 1479105152, défaut `p21/candidate-snapshot`, 4+1 branches `p21/*`, historique réécrit propre) ; l'historique local ancien reste non publié (secret scan, code 6) |
 | stack de contrat | `p21/trello-closure-20261202` @ f928116 + cette branche | PR #14 ouverte depuis octobre (non traitée ici) |
 | emerald-extended | main aba29f6 ; `integration/ee-20261129` acd8c4b | aucune PR |
 | rustified-windows (réel) | main c3d81a8c | outillage dans la branche `p21/tooling`, non publié |
@@ -30,6 +30,6 @@ Chantier P21-GITHUB-PERSIST-01. Ce document est la référence versionnée ; CLA
 ## Décisions opérateur attendues
 
 - p21-trello-sync : changer la branche par défaut (obsolète `p21/initial`) après PR de consolidation.
-- agent-workspace : traiter le blocage du contrôle de secrets (hors périmètre agents).
+- agent-workspace : publier à partir de la base distante propre (`p21/delegation-engine-contract`), jamais l'historique local ancien ; le contrôle de secrets n'est pas contourné.
 - RW R3.1 : décider de la publication.
 - Corps de l'issue #139 : mise à jour manuelle (le broker ne l'édite pas) ; le coordinateur commente.
