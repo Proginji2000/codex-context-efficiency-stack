@@ -1,5 +1,7 @@
 # HOMELAB-UTILITE-01 — consolidation du 2026-12-07
 
+> **Mise à jour du 07/12 soir :** voir `HOMELAB_UTILITE_03_INTERVENTIONS.md` pour les résultats HL-UTIL-02 et les interventions à jour.
+
 Ce document **remplace les lots** de `HOMELAB_UTILITE_01.md` §6. Sources : relevés opérateur PC et Proxmox du 07/12 (commentaires de la carte Trello 05zP2pUJ), diagnostic moteur, mesures VM9501. Aucun arrêt, désactivation ni suppression n'a été exécuté.
 
 ## 1. Mémoire distante (Supermemory)
