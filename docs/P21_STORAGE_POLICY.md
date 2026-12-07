@@ -60,3 +60,6 @@ Statut : **PROPOSITION**, 2026-12-07. Rien n'est déployé. Aucun nettoyage auto
 2. Exécution quotidienne sur VM9501 et hebdomadaire pour l'hôte et le PC. Alerte uniquement sur changement d'état.
 3. Revue mensuelle des candidats. Lot de nettoyage soumis à validation.
 4. Chaque élément demande une autorisation de déploiement.
+
+
+**Mise à jour 07/12 :** la sonde est écrite (`scripts/p21-storage-check.py`, voir `P21_STORAGE_CHECK.md`). Elle remplace l'extension du healthcheck proposée au point 1. Elle n'est pas déployée.

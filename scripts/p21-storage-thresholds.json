@@ -1,0 +1,31 @@
+{
+  "max_age_seconds": 900,
+  "preflight_target": "vm9501",
+  "targets": {
+    "vm9501": {
+      "mount": "/",
+      "metrics": {
+        "free_gib": {"warn": 15, "stop": 8},
+        "inodes_pct": {"warn": 70, "stop": 85}
+      }
+    },
+    "thin_pool": {
+      "metrics": {
+        "data_pct": {"warn": 70, "stop": 85},
+        "metadata_pct": {"warn": 60, "stop": 75}
+      }
+    },
+    "host_root": {
+      "metrics": {"used_pct": {"warn": 70, "stop": 85}}
+    },
+    "backup_ssd": {
+      "metrics": {"used_pct": {"warn": 70, "stop": 85}}
+    },
+    "pc_c": {
+      "metrics": {"free_gib": {"warn": 200, "stop": 100}}
+    },
+    "wsl": {
+      "metrics": {"size_gib": {"warn": 60}}
+    }
+  }
+}

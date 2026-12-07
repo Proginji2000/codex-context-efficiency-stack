@@ -1,5 +1,7 @@
 # HOMELAB-UTILITE-01 / P21-STORAGE-01 — bilan d'utilité et de stockage
 
+> **Mise à jour du 07/12 soir :** les lots du §6 sont remplacés par `HOMELAB_UTILITE_01_CONSOLIDATION.md`. Ne pas exécuter le lot B5.
+
 Date : 2026-12-07. Statut : **PARTIAL**. Lecture seule. Aucun arrêt, aucune désactivation, aucune suppression.
 Suivi : https://trello.com/c/05zP2pUJ
 
