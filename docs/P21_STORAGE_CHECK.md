@@ -83,8 +83,9 @@ OnUnitActiveSec=5min
 WantedBy=timers.target
 ```
 
-## Installateur retenu (07/12/2026) — non exécuté
+## Installateur retenu — installé le 07/12/2026
 
-`systemd --user` n'est pas disponible sur VM9501 (pas de linger). `scripts/p21-storage-install.sh install` créerait une tâche `cron` quotidienne (07:17) pour le compte courant. Retour : `uninstall`. État : `status`.
-L'installation attend un accord explicite. Seule la syntaxe de l'installateur est contrôlée. La collecte et le contrôle ont été essayés en réel le 07/12 (PC en lecture seule).
+`systemd --user` n'est pas disponible sur VM9501 (pas de linger). `scripts/p21-storage-install.sh install` crée une tâche `cron` quotidienne (07:17) pour le compte courant. Retour : `uninstall`. État : `status`.
+La lecture de la crontab arrête sans écrire en cas d'erreur. La table précédente est copiée dans `~/.local/share/p21-storage/crontab.avant`.
+Essais avec une fausse crontab (non versionnés) : table absente, entrées conservées, double installation, désinstallation, erreur de lecture. Pas de revue indépendante.
 Les mesures de l'hôte Proxmox restent `UNKNOWN`. Aucun canal d'alerte n'est branché.

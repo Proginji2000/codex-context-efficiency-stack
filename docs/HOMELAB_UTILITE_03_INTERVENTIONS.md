@@ -1,5 +1,7 @@
 # HOMELAB-UTILITE-03 — interventions (2026-12-07 soir)
 
+Suite (accords S1, S2, M1, F1) : `HOMELAB_UTILITE_04.md`. Les sections E et F ci-dessous décrivent l’état antérieur.
+
 Source : commentaire Trello « RETOUR OPÉRATEUR HL-UTIL-02 ». Les relevés ne sont pas relancés. Aucune VM arrêtée, aucune donnée supprimée, aucune écriture mémoire.
 
 ## Faits nouveaux

@@ -8,19 +8,43 @@ usage() { printf 'Usage : %s {install|uninstall|status|run}\n' "${0##*/}"; }
 data=$HOME/.local/share/p21-storage
 mark='# p21-storage'
 files=(p21-storage-collect.py p21-storage-check.py p21-storage-thresholds.json p21-storage-install.sh)
-current() { crontab -l 2>/dev/null || true; }
+# Seule l'absence de crontab vaut liste vide. Toute autre erreur de lecture arrête sans écrire.
+table=''
+read_crontab() {
+  local err rc=0 message
+  err=$(mktemp)
+  table=$(LC_ALL=C crontab -l 2>"$err") || rc=$?
+  message=$(<"$err")
+  rm -f -- "$err"
+  (( rc )) || return 0
+  if [[ -z $table && $message == "no crontab for $(id -un)" ]]; then return 0; fi
+  echo 'STOP : lecture de crontab impossible. Aucune modification.' >&2
+  exit 1
+}
+# Réécrit la table sans la ligne P21, puis ajoute la ligne fournie. Copie préalable conservée.
+write_crontab() {
+  install -d -m 0700 -- "$data"
+  ( umask 077; printf '%s\n' "$table" > "$data/crontab.avant" )
+  {
+    [[ -z $table ]] || printf '%s\n' "$table" | awk -v m="$mark" 'index($0, m) == 0'
+    [[ -z ${1:-} ]] || printf '%s\n' "$1"
+  } | crontab -
+}
 case $1 in
   install)
+    read_crontab
     src=$(cd -- "$(dirname -- "$0")" && pwd)
     install -d -m 0700 -- "$data"
     for f in "${files[@]}"; do install -m 0644 -- "$src/$f" "$data/$f"; done
-    { current | grep -vF "$mark" || true; echo "17 7 * * * /bin/bash $data/p21-storage-install.sh run $mark"; } | crontab -
+    write_crontab "17 7 * * * /bin/bash $data/p21-storage-install.sh run $mark"
     ;;
   uninstall)
-    { current | grep -vF "$mark" || true; } | crontab -
+    read_crontab
+    write_crontab
     ;;
   status)
-    current | grep -F "$mark" || echo 'Aucune tâche installée.'
+    read_crontab
+    grep -F "$mark" <<< "$table" || echo 'Aucune tâche installée.'
     if [[ -f $data/dernier.json ]]; then cat "$data/dernier.json"; else echo 'Aucun contrôle exécuté.'; fi
     ;;
   run)
