@@ -13,6 +13,7 @@ Chantier P21-GITHUB-PERSIST-01. Ce document est la référence versionnée ; CLA
 7. Une consolidation de branches passe par une PR. `pr-create` ne dispose pas de dry-run : vérifier préalablement le dépôt, les branches source et cible, le diff, les contrôles de confidentialité et l'autorisation de création ; relire la PR après création. Fusion et changement de branche par défaut uniquement sur autorisation explicite, sans contournement des protections.
 8. Distinguer trois états dans tout rapport : branche publiée / intégration acceptée / déploiement. « local / non publié » sinon.
 9. Aucune publication des lots RW R3.1 A–D ni du moteur agent-workspace sans décision explicite de Quentin.
+10. Revue régulière des modèles (P21-MODELS-01, 2026-12-05) : chaque lundi à 9 h, comparer catalogue fournisseur, disponibilité effective (discovery + models_cache), mapping des rôles, obsolescences ; alerte seulement sur changement pertinent. Migration contrôlée agent par agent, avec sauvegarde et secours explicite (aucun downgrade silencieux, aucune mise à jour automatique aveugle, aucune bascule vers une API payante, quotas 40/60/95 inchangés). Distinguer modèle demandé et modèle observé (UNKNOWN si non exposé). Détail et tableau avant/après : `docs/P21_MODELS_01.md`.
 
 ## Index des versions de référence (état relevé le 2026-12-02 après consolidation)
 
@@ -22,7 +23,7 @@ L'issue [#139](https://github.com/Proginji2000/codex-context-efficiency-stack/is
 |---|---|---|
 | p21-trello-sync (déployé) | release 87d388226407 (`/opt/p21-trello-sync/current`) | service actif, mode sync, admission désactivée |
 | p21-trello-sync (référence distante) | `p21/initial` @ 51c171a | PR #1 fusionnée ; code déployé inchangé, documentation à jour ; nom historique conservé |
-| agent-workspace (service vivant) | checkout détaché @ 0da670f | dépôt distant vide : publication bloquée par le contrôle de secrets |
+| agent-workspace (service vivant) | checkout détaché (fdc9882 au 2026-12-06) | dépôt distant privé non vide (id 1479105152, défaut `p21/candidate-snapshot`, 4+1 branches `p21/*`, historique réécrit propre) ; l'historique local ancien reste non publié (secret scan, code 6) |
 | stack de contrat | `main` (PR #144, merge 42e8ef0) | contrats intégrés ; PR #14 ouverte depuis octobre (non traitée ici) |
 | emerald-extended | main aba29f6 ; `integration/ee-20261129` acd8c4b | aucune PR |
 | rustified-windows (réel) | main c3d81a8c | outillage dans la branche `p21/tooling`, non publié |
@@ -31,6 +32,6 @@ L'issue [#139](https://github.com/Proginji2000/codex-context-efficiency-stack/is
 ## Décisions opérateur attendues
 
 - p21-trello-sync : consolidation PASS (PR #1) ; pas de changement de branche par défaut nécessaire.
-- agent-workspace : traiter le blocage du contrôle de secrets (hors périmètre agents).
+- agent-workspace : publier à partir de la base distante propre (`p21/delegation-engine-contract`), jamais l'historique local ancien ; le contrôle de secrets n'est pas contourné.
 - RW R3.1 : décider de la publication.
 - Corps de l'issue #139 : maintenu par l'opérateur/ChatGPT aux jalons (le broker ne l'édite pas) ; le coordinateur commente et signale l'édition requise.

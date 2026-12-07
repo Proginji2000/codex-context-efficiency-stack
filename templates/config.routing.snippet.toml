@@ -1,4 +1,4 @@
-# Codex model-routing layer refreshed for GPT-6.1 Terra (October 2026).
+# Codex model-routing layer updated for P21-MODELS-01 (December 2026).
 # Merge these entries into ~/.codex/config.toml.
 # Keep the role files in ~/.codex/agents/ or adjust the paths below.
 
@@ -34,18 +34,23 @@ description = "GPT-6.1 Terra High for difficult but bounded implementation/debug
 config_file = "agents/terra-high.toml"
 
 [agents.sol-high]
-description = "GPT-6.1 Sol High for complex coding, architecture, security-sensitive work, risky migrations, broad uncertainty or repeated Terra/Luna failure."
+description = "GPT-6.2 Sol High for complex coding, architecture, security-sensitive work, risky migrations, broad uncertainty or repeated Terra/Luna failure."
 config_file = "agents/sol-high.toml"
 
 [agents.sol-xhigh]
-description = "Deep GPT-6.1 Sol escalation after Sol High remains unresolved; use before Astra when the scope is still bounded."
+description = "GPT-6.2 Sol XHigh for difficult, bounded work that remains unresolved after Sol High. Use before Astra."
 config_file = "agents/sol-xhigh.toml"
 
 [agents.astra-high]
-description = "Final escalation for exceptional end-to-end complexity or unresolved GPT-6.1 Sol XHigh work."
+description = "GPT-6.2 Astra High for exceptional end-to-end work after GPT-6.2 Sol XHigh remains unresolved, or by explicit request."
 config_file = "agents/astra-high.toml"
 
 # Diagnostic lane only. Do not route normal work here.
 [agents.sol6-legacy-high]
 description = "Legacy GPT-6 Sol High retained for controlled A/B quota/performance tests or temporary compatibility fallback."
 config_file = "agents/sol6-legacy-high.toml"
+
+# Manual fallback. Copy the role file before enabling this block explicitly.
+# [agents.sol61-legacy-high]
+# description = "Legacy GPT-6.1 Sol High for explicit A/B comparison or a manually authorized compatibility fallback."
+# config_file = "agents/sol61-legacy-high.toml"

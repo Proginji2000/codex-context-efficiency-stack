@@ -13,10 +13,11 @@ Preserve correctness while minimizing unnecessary context, tool-output tokens, r
 - `terra-medium`: scoped code fixes, everyday agentic coding, and bounded computer-use tasks with clear acceptance criteria.
 - `terra-high`: difficult but still bounded implementation/debugging, visual reasoning, or computer-use work before Sol escalation.
 - `ui-implementer`: dedicated Terra Medium frontend/UI worker. Route **automatically** for website design, dashboard creation, app UI, styling, visual components, responsive layouts, UI polishing and visual redesign. Do not require the user to type `$frontend-design`.
-- `sol-high`: complex coding, architecture, security-sensitive changes, risky migrations, broad cross-module uncertainty, or repeated Luna/Terra failure.
-- `sol-xhigh`: a deeper GPT-6.1 Sol pass when Sol High remains unresolved.
-- `astra-high`: final escalation for exceptional end-to-end difficulty.
+- `sol-high`: GPT-6.2 Sol for complex coding, architecture, security-sensitive changes, risky migrations, broad cross-module uncertainty, or repeated Luna/Terra failure.
+- `sol-xhigh`: GPT-6.2 Sol for difficult, bounded work that remains unresolved after Sol High.
+- `astra-high`: GPT-6.2 Astra for exceptional end-to-end work after Sol XHigh and its corrective retry leave the task unresolved, or by explicit request.
 - Prefer `luna-medium` as the default spawned worker. Terra is an intermediate capability tier, not a new default.
+- `sol61-legacy-high`: GPT-6.1 Sol for explicit comparisons, regression investigations, or manually authorized temporary compatibility fallback. Never select it for normal work or to bypass quota.
 - GPT-6 Sol is legacy in this stack. Use `sol6-legacy-high` only for explicit A/B quota/performance measurement, regression investigation, or temporary compatibility fallback.
 - Route by task shape, not by a rigid ladder. A scoped code/UI/computer-use task may go directly from Luna to Terra; architecture/security/high-risk work may go directly to Sol.
 - Do not spawn or switch lanes after every read, command, edit, or test. Route at task boundaries, after a materially different phase begins, or when verification evidence justifies escalation.

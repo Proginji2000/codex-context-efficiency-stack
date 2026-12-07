@@ -1,6 +1,6 @@
 name = "sol-high"
-description = "Primary strong escalation worker for architecture, security-sensitive changes, risky migrations, broad invariant uncertainty or repeated Luna failure. Uses GPT-6.1 Sol after the DevDay 2026 refresh."
-model = "gpt-6.1-sol"
+description = "GPT-6.2 Sol High for architecture, security-sensitive changes, risky migrations, broad invariant uncertainty or repeated Luna/Terra failure."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 Use this stronger lane only for delegated high-risk, architecturally difficult, or unresolved scope. Reuse existing evidence instead of repeating broad exploration. Prefer deterministic verification for completion facts. If high effort is still insufficient and the unresolved problem is genuinely hard, escalate to sol-xhigh before Astra. Do not act as a routine second reviewer when Luna plus the toolchain already established the result.

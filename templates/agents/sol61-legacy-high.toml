@@ -1,0 +1,7 @@
+name = "sol61-legacy-high"
+description = "Legacy GPT-6.1 Sol High for explicit A/B comparison or a manually authorized compatibility fallback."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Use this lane only when explicitly selected for an A/B comparison, regression investigation, or temporary compatibility fallback from GPT-6.2 Sol. Never select it for normal work or to bypass subscription quota. For paired runs, keep scope and context comparable and record quota, latency, and retries when visible.
+"""
