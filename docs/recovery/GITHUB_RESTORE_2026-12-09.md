@@ -84,3 +84,30 @@ Les résultats attendus sont les trois SHA complets du tableau ci-dessus. Pour l
 3. **Données et identités :** ne pas les confondre avec du code Git ; établir une stratégie de récupération sécurisée distincte si l'hôte Homelab lui-même devait être réinitialisé.
 
 **VERIFICATION :** les trois références GitHub archivées ont été comparées à leurs branches source (`identical`). Aucun accès SSH, aucune inspection des disques et aucun test de restauration n'ont été réalisés dans cette opération.
+
+## 7. Inventaire de l'ensemble des dépôts accessibles
+
+Le 9 décembre 2026, 16 dépôts sont visibles via le compte GitHub lié. Une branche de récupération a été créée sur **15 dépôts** et son égalité avec la branche source a été vérifiée. Le seizième, `emerald-android`, est **public et archivé** : GitHub refuse la création d'une branche (403). Son `main` existe et le SHA a été relevé, sans désarchiver le dépôt.
+
+| Dépôt | Branche source | SHA GitHub vérifié | État de la branche de récupération |
+| --- | --- | --- | --- |
+| [`pokemon-stock-radar`](https://github.com/Proginji2000/pokemon-stock-radar) | `main` | `3fd7c926d8bdb76524a397051ec5ffbdfd29c854` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/pokemon-stock-radar/tree/archive/recovery-2026-12-09) |
+| [`melonDS-android-fastforward-audio`](https://github.com/Proginji2000/melonDS-android-fastforward-audio) | `thor-fastforward-audio` | `d20d269aa63c86a9d909289c50b0192aa75a0c7b` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/melonDS-android-fastforward-audio/tree/archive/recovery-2026-12-09) |
+| [`melonDS-core-fastforward-audio`](https://github.com/Proginji2000/melonDS-core-fastforward-audio) | `thor-fastforward-audio-core` | `b7dccf0b3ed067039c2dff45baae418f806fc487` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/melonDS-core-fastforward-audio/tree/archive/recovery-2026-12-09) |
+| [`the-last-of-us-part1-dlss5-neural-rendering`](https://github.com/Proginji2000/the-last-of-us-part1-dlss5-neural-rendering) | `main` | `5f76125e3597cc3fbb7352d1a25f6c1007fd792b` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/the-last-of-us-part1-dlss5-neural-rendering/tree/archive/recovery-2026-12-09) |
+| [`codex-context-efficiency-stack`](https://github.com/Proginji2000/codex-context-efficiency-stack) | `main` | `b818bbc0ac1a3b4c70f6fbfbc1089aa8ce258caf` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/codex-context-efficiency-stack/tree/archive/recovery-2026-12-09) |
+| [`polymarket-crypto-lab`](https://github.com/Proginji2000/polymarket-crypto-lab) | `main` | `7a01cea5fd1badc19df9c5e9ecb9d95e8f67a801` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/polymarket-crypto-lab/tree/archive/recovery-2026-12-09) |
+| [`open-ros-research`](https://github.com/Proginji2000/open-ros-research) | `main` | `40aa285e5b257d7e248ebe928062226201f3dbcc` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/open-ros-research/tree/archive/recovery-2026-12-09) |
+| [`pc-secondaire-homelab`](https://github.com/Proginji2000/pc-secondaire-homelab) | `main` | `46d162b66d356b2687594ebeeba5081ad07e1469` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/pc-secondaire-homelab/tree/archive/recovery-2026-12-09) |
+| [`emerald-android`](https://github.com/Proginji2000/emerald-android) | `main` | `0a537aea17a860379a3109bc2a718404de8a02e5` | Non créée — dépôt archivé, `main` conservé |
+| [`ayn-thor-wifi-fix`](https://github.com/Proginji2000/ayn-thor-wifi-fix) | `main` | `22268f1f4ed46729e48fc54a7ca6633b27c09a98` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/ayn-thor-wifi-fix/tree/archive/recovery-2026-12-09) |
+| [`rustified-windows`](https://github.com/Proginji2000/rustified-windows) | `main` | `c3d81a8c97cd28c16026fa9924b429bdd187eaaa` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/rustified-windows/tree/archive/recovery-2026-12-09) |
+| [`emerald-extended`](https://github.com/Proginji2000/emerald-extended) | `main` | `aba29f68ac42e9dc42661886e81903128de78f89` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/emerald-extended/tree/archive/recovery-2026-12-09) |
+| [`Follow`](https://github.com/Proginji2000/Follow) | `main` | `961818b3b42bd946d3c20d9196d2b6d2f5665dfe` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/Follow/tree/archive/recovery-2026-12-09) |
+| [`agent-workspace`](https://github.com/Proginji2000/agent-workspace) | `p21/candidate-snapshot` | `731cc17442f93e4ad241c476d59bc71c96d94860` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/agent-workspace/tree/archive/recovery-2026-12-09) |
+| [`p21-trello-sync`](https://github.com/Proginji2000/p21-trello-sync) | `p21/initial` | `51c171a6f9a7e6b71523ef23e4bc68954519003e` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/p21-trello-sync/tree/archive/recovery-2026-12-09) |
+| [`M2LOG-Memory`](https://github.com/Proginji2000/M2LOG-Memory) | `main` | `9288769aa3ca9b1e72b876e7c98f460c7320a9e1` | [`archive/recovery-2026-12-09`](https://github.com/Proginji2000/M2LOG-Memory/tree/archive/recovery-2026-12-09) |
+
+**Précision chronologique :** la branche de récupération du dépôt Codex Stack a été créée **avant** l'ajout du présent registre. Son commit archivé reste `b818bbc0...` ; le registre est publié sur `main` par des commits ultérieurs. Le statut `ahead` lors d'une nouvelle comparaison est donc attendu et ne signifie pas une perte.
+
+Cette opération n'a jamais eu accès aux répertoires locaux du PC ni aux disques de VM9501. Elle protège les références distantes, pas les états de travail non publiés.
