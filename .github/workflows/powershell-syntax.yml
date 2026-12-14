@@ -44,7 +44,7 @@ jobs:
         shell: powershell
         run: .\scripts\Test-CodexScopedMcp.ps1
       - name: Install Python 3.13 for TOML MCP policy checks
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
       - name: Test fail-closed P1.1 Python bootstrap (no model calls)
