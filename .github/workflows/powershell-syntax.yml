@@ -24,7 +24,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Parse all scripts under Windows PowerShell 5.1
         shell: powershell
         run: .\scripts\Test-PowerShellSyntax.ps1
@@ -44,7 +44,7 @@ jobs:
         shell: powershell
         run: .\scripts\Test-CodexScopedMcp.ps1
       - name: Install Python 3.13 for TOML MCP policy checks
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.13'
       - name: Test fail-closed P1.1 Python bootstrap (no model calls)
